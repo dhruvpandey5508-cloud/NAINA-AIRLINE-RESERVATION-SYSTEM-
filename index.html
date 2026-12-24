@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NAINA Airlines flight reservation system demo interface.">
+  <title>NAINA Airlines | Flight Reservation</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="NAINA Airlines home">
+      <span class="brand-mark">〰</span>
+      <span><strong>NAINA</strong><small>A I R L I N E S</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav id="mainNav">
+      <a class="active" href="#home">⌂ <span>Home</span></a>
+      <a href="#book">✈ <span>Book Flight</span></a>
+      <a href="#manage">▣ <span>Manage Booking</span></a>
+      <a href="#about">ⓘ <span>About Us</span></a>
+      <a href="#support">☏ <span>Support</span></a>
+    </nav>
+    <button class="login-btn" id="loginBtn">♟ &nbsp; Login / Sign Up</button>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">WELCOME ABOARD</p>
+        <h1>NAINA AIRLINES</h1>
+        <h2>Reservation System</h2>
+        <p class="tagline">Fly Smart... Fly with Naina Airlines</p>
+        <div class="flight-trail" aria-hidden="true"><span></span> ✈</div>
+      </div>
+      <img class="hero-plane" src="assets/naina-airliner.webp" alt="NAINA Airlines aircraft with two company representatives">
+    </section>
+
+    <section class="booking-card" id="book">
+      <div class="booking-heading"><span class="plane-icon">✈</span><h2>Book Your Flight</h2></div>
+      <form id="flightForm">
+        <div class="field">
+          <label for="from">From</label>
+          <select id="from" required>
+            <option value="">Select Departure</option>
+            <option>New Delhi (DEL)</option><option>Mumbai (BOM)</option>
+            <option>Bengaluru (BLR)</option><option>Hyderabad (HYD)</option>
+            <option>Kolkata (CCU)</option><option>Chennai (MAA)</option>
+          </select>
+        </div>
+        <button type="button" class="swap-btn" id="swapBtn" title="Swap departure and destination">⇄</button>
+        <div class="field">
+          <label for="to">To</label>
+          <select id="to" required>
+            <option value="">Select Destination</option>
+            <option>New Delhi (DEL)</option><option>Mumbai (BOM)</option>
+            <option>Bengaluru (BLR)</option><option>Hyderabad (HYD)</option>
+            <option>Kolkata (CCU)</option><option>Chennai (MAA)</option>
+          </select>
+        </div>
+        <div class="field date-field">
+          <label for="date">Departure Date</label>
+          <input id="date" type="date" required>
+        </div>
+        <button class="search-btn" type="submit">⌕ &nbsp; Search Flights</button>
+      </form>
+      <p class="form-note">Choose your route and travel date to preview your search.</p>
+      <div id="searchResult" class="result" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="benefits" id="about">
+      <article><span class="benefit-icon">✈</span><div><h3>Best Fares</h3><p>Great value for your journey</p></div></article>
+      <article><span class="benefit-icon shield">✓</span><div><h3>Secure Booking</h3><p>Your details stay protected</p></div></article>
+      <article><span class="benefit-icon bolt">ϟ</span><div><h3>Instant Confirmation</h3><p>Booking updates in one place</p></div></article>
+      <article id="support"><span class="benefit-icon headset">☏</span><div><h3>24/7 Support</h3><p>We're here to help you</p></div></article>
+    </section>
+
+    <section class="manage-panel" id="manage">
+      <div><p class="eyebrow">YOUR JOURNEY, YOUR WAY</p><h2>Manage Your Booking</h2><p>Review or retrieve a booking using your booking reference.</p></div>
+      <form id="manageForm">
+        <label for="bookingRef">Booking reference</label>
+        <input id="bookingRef" type="text" placeholder="Enter booking reference" required>
+        <button type="submit">Find Booking</button>
+      </form>
+      <p id="manageResult" class="result" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Experience the Joy of Flying with Naina Airlines</p>
+    <a href="#book">✈ &nbsp; Book Now &nbsp; ›</a>
+    <small>© <span id="year"></span> NAINA Airlines · Student website interface demo</small>
+  </footer>
+
+  <dialog id="loginDialog">
+    <form method="dialog" class="dialog-content" id="loginForm">
+      <button class="close-dialog" aria-label="Close">×</button>
+      <p class="eyebrow">WELCOME BACK</p>
+      <h2>Login / Sign Up</h2>
+      <label for="email">Email address</label>
+      <input id="email" type="email" placeholder="name@example.com" required>
+      <label for="password">Password</label>
+      <input id="password" type="password" placeholder="Enter password" required>
+      <button class="search-btn" type="submit">Continue</button>
+      <p class="form-note">Demo interface only. No account or payment data is submitted.</p>
+      <p id="loginResult" class="result"></p>
+    </form>
+  </dialog>
+  <script src="script.js"></script>
+</body>
+</html>
